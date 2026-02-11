@@ -31,7 +31,7 @@ export function TaskCard({ task }: TaskCardProps) {
   const handleSave = () => {
     updateTask(task.id, {
       title: editTitle,
-      description: editDescription,
+      description: editDescription.trim() || undefined,
       priority: editPriority,
     });
     setIsEditing(false);

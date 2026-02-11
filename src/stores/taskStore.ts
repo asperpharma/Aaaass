@@ -64,6 +64,27 @@ export const useTaskStore = create<TaskState>()(
     }),
     {
       name: 'task-tracker-storage',
+      // Custom storage to handle Date serialization
+      storage: {
+        getItem: (name) => {
+          const str = localStorage.getItem(name);
+          if (!str) return null;
+          const { state } = JSON.parse(str);
+          // Convert ISO strings back to Date objects
+          state.tasks = state.tasks.map((task: Task) => ({
+            ...task,
+            createdAt: new Date(task.createdAt),
+            updatedAt: new Date(task.updatedAt),
+          }));
+          return { state };
+        },
+        setItem: (name, value) => {
+          localStorage.setItem(name, JSON.stringify(value));
+        },
+        removeItem: (name) => {
+          localStorage.removeItem(name);
+        },
+      },
     }
   )
 );
